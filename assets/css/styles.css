@@ -1,0 +1,551 @@
+/* ========== FUENTES ========== */
+@font-face {
+  font-family: S;
+  src: url(../fonts/serif.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: S;
+  font-style: italic;
+  src: url(../fonts/serif-i.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: J;
+  src: url(../fonts/sans.woff2) format("woff2");
+  font-display: swap;
+}
+
+/* ========== BASE ========== */
+:root {
+  --paper: #F7F4EF;
+  --ink: #1D1A1C;
+  --grey: #6B6668;
+  --lilac: #C3B1D3;
+  --plum: #66507A;
+  --peach: #DF9873;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 J, Futura, sans-serif;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+}
+h1,
+h2,
+.n,
+.quote,
+li i {
+  font-family: S, Didot, Georgia, serif;
+  font-weight: 400;
+}
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px 22px;
+}
+
+/* ========== PORTADA ========== */
+.cover {
+  min-height: calc(100vh - 56px);
+  min-height: calc(100svh - 56px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto minmax(300px, 1fr) auto;
+  column-gap: 14px;
+}
+h1 {
+  grid-column: 1/-1;
+  font-size: clamp(4rem, 25vw, 13rem);
+  line-height: .95;
+  letter-spacing: -.045em;
+  text-align: center;
+}
+.issue {
+  grid-column: 1/-1;
+  text-align: center;
+  border-block: 1px solid var(--ink);
+  padding: 5px;
+  margin: 6px 0 14px;
+  font-size: .9rem;
+}
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: #E5DFDA;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #4f494c;
+  font-size: .875rem;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover .photo {
+  grid-column: 1/-1;
+  grid-row: 3;
+}
+.n {
+  grid-column: 2;
+  grid-row: 3/5;
+  align-self: end;
+  z-index: 1;
+  font-size: clamp(7rem, 38vw, 15rem);
+  line-height: .72;
+  letter-spacing: -.07em;
+  color: var(--plum);
+  margin-right: 4px;
+}
+.cover ul {
+  grid-column: 1;
+  grid-row: 4;
+  list-style: none;
+  padding-top: 12px;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+li {
+  margin-bottom: 9px;
+}
+li i {
+  display: block;
+  font-size: 1.05rem;
+}
+
+/* ========== MÚSICA ========== */
+.music {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  column-gap: 12px;
+  row-gap: 32px;
+  padding-top: 72px;
+  border-top: 1px solid var(--ink);
+}
+.music > * {
+  grid-column: 1/-1;
+}
+h2 {
+  font-size: clamp(3.8rem, 19vw, 8rem);
+  line-height: .9;
+  letter-spacing: -.035em;
+  font-style: italic;
+}
+header p {
+  max-width: 30ch;
+  margin: 22px 0 0 18%;
+}
+.music .tall {
+  grid-column: 2/-1;
+  aspect-ratio: 2/3;
+  margin-right: -22px;
+}
+/* Saxofón completo: se ve entero, sin recortes */
+/* Saxofón completo: el cuadro toma la forma de la foto */
+.music .tall {
+  aspect-ratio: auto;
+  display: block;
+  align-self: start;
+}
+.music .tall img {
+  position: static;
+  display: block;
+  height: auto;
+}
+.music .tall:has(img) span {
+  display: none;
+}
+.staff {
+  height: 49px;
+  margin: 0 -22px;
+  background: repeating-linear-gradient(var(--plum) 0 1px, transparent 1px 12px);
+}
+.quote {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-style: italic;
+  color: var(--plum);
+}
+.music .detail {
+  grid-column: 1/6;
+  aspect-ratio: 1;
+}
+.body {
+  border-top: 4px solid var(--lilac);
+  padding-top: 12px;
+  max-width: 42ch;
+}
+
+/* ========== NAVEGACIÓN ========== */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 22px env(safe-area-inset-bottom);
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  z-index: 5;
+}
+nav a {
+  color: inherit;
+  text-decoration: none;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+}
+a:focus-visible {
+  outline: 2px solid var(--plum);
+}
+output {
+  margin-left: auto;
+  color: var(--grey);
+  font: italic .9rem S, serif;
+  text-align: right;
+}
+output::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--peach);
+  margin-left: 8px;
+}
+
+/* ========== PANTALLAS GRANDES (portada y música) ========== */
+@media (min-width: 760px) {
+  .cover {
+    grid-template-columns: 1fr minmax(0, 520px) 1fr;
+    grid-template-rows: auto auto 75vh;
+  }
+  .cover .photo {
+    grid-column: 2;
+  }
+  .n {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: start;
+    margin-left: -70px;
+  }
+  .cover ul {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+  }
+  .music {
+    row-gap: 56px;
+  }
+  .music header {
+    grid-column: 1/4;
+    grid-row: 1;
+  }
+  .music .tall {
+    grid-column: 4/-1;
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .music .quote {
+    grid-column: 1/4;
+    grid-row: 2;
+    align-self: end;
+  }
+  .staff {
+    margin: 0;
+  }
+  .music .detail {
+    grid-column: 1/4;
+  }
+  .music .body {
+    grid-column: 5/-1;
+    align-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ========== SECCIONES GENERALES ========== */
+.s {
+  padding-top: 72px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--ink);
+}
+.s > * + * {
+  margin-top: 28px;
+}
+h3 {
+  font: italic 400 1.8rem/1.15 S, serif;
+  color: var(--plum);
+  margin-top: 56px !important;
+}
+.s .photo {
+  aspect-ratio: var(--r);
+}
+.bleed {
+  margin-inline: -22px;
+}
+.side {
+  width: 80%;
+  margin-left: auto;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.duo > :last-child {
+  margin-top: 48px;
+}
+
+/* ========== ÍNDICE ========== */
+.toc {
+  list-style: none;
+}
+.toc a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lilac);
+  color: inherit;
+  text-decoration: none;
+  font: 1.45rem S, serif;
+}
+small {
+  display: block;
+  font: .875rem J, sans-serif;
+}
+
+/* ========== HORTENSIA Y FICHAS ========== */
+#flor {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+#flor i {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--paper) 0 10%, transparent 11%);
+}
+#flor i::before,
+#flor i::after {
+  content: "";
+  position: absolute;
+  inset: 0 27%;
+  border-radius: 50%;
+  background: var(--c);
+  z-index: -1;
+}
+#flor i::after {
+  rotate: 90deg;
+}
+#flor {
+  isolation: isolate;
+}
+.ph {
+  display: block;
+}
+.ph input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--plum);
+}
+.ph output {
+  float: right;
+  margin: 0;
+}
+.ph output::after {
+  display: none;
+}
+dl {
+  border-top: 1px solid var(--ink);
+}
+dt {
+  font: 1.5rem S, serif;
+  padding-top: 16px;
+}
+dt em {
+  display: block;
+  font-size: 1rem;
+  color: var(--plum);
+}
+dd {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lilac);
+}
+
+/* ========== AL AGUA, VIAJES Y CIERRE ========== */
+.sea {
+  background: #1F4E5A;
+  color: var(--paper);
+  max-width: none;
+  border: 0;
+}
+.sea > * {
+  max-width: 1056px;
+  margin-inline: auto;
+}
+.sea > .bleed {
+  margin-inline: -22px;
+}
+.sea > .side {
+  margin-right: 0;
+}
+.sea .quote {
+  color: var(--paper);
+}
+.sea svg {
+  display: block;
+  width: 100%;
+  height: 40px;
+  fill: none;
+  stroke: var(--lilac);
+}
+.quote small {
+  color: var(--grey);
+  margin-top: 6px;
+}
+.pack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.pack li {
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--lilac);
+}
+.fin {
+  display: block;
+  text-align: right;
+  font: 400 9rem/1 S, serif;
+  color: var(--plum);
+}
+@media (min-width: 760px) {
+  .s:not(.sea) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 56px;
+    align-items: start;
+  }
+  .s > * + * {
+    margin-top: 0;
+  }
+  .s > h2,
+  .s > dl,
+  .s > .toc {
+    grid-column: 1/-1;
+  }
+  .bleed {
+    margin: 0;
+  }
+  .sea > .bleed {
+    margin-inline: auto;
+  }
+  .sea > * + * {
+    margin-top: 32px;
+  }
+}
+.dic {
+  border-block: 1px solid var(--lilac);
+  padding: 14px 0;
+}
+.dic b {
+  font: 400 1.8rem S, serif;
+}
+.dic span {
+  display: block;
+}
+
+/* ========== BOTONES Y NOTAS ========== */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: inherit;
+  font: 1rem J, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pick button[aria-pressed=true],
+.pick button:active {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--paper);
+}
+.ficha {
+  border-bottom: 1px solid var(--lilac);
+  padding-bottom: 16px;
+  min-height: 8rem;
+}
+.ficha em {
+  font: italic 1.4rem S, serif;
+  color: var(--plum);
+}
+.keys {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.keys button {
+  flex: 1;
+  min-width: 0;
+  height: 120px;
+  padding: 0 0 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.music .keys,
+.music h3,
+.music h3 + p {
+  grid-column: 1/-1;
+}
+
+/* ========== PEONÍA ========== */
+#peonia {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+#peonia i {
+  position: absolute;
+  left: calc(50% - var(--w)/2);
+  bottom: 50%;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c);
+  border: 1px solid #9d5276;
+  transform-origin: 50% 100%;
+}

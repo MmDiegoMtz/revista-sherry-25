@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Sherlyn — Edición 25</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+<link rel="stylesheet" href="assets/css/animaciones.css">
+
+
+
+</head>
+<body>
+  <main>
+
+    <!-- ========== PORTADA ========== -->
+    <section class="cover" id="portada" data-folio="Portada">
+      <h1>Sherlyn</h1>
+      <p class="issue">Edición especial de sus 25 años</p>
+      <figure class="photo">
+        <span>Fotoprincipal<br>vertical, 4:5</span>
+        <img src="assets/images/portada.jpg" width="1200" height="1500" alt="Retrato de Sherlyn" fetchpriority="high" onerror="this.remove()">
+      </figure>
+      <b class="n" aria-label="25 años">25</b>
+      <ul>
+        <li><i>Naturaleza y ciencia</i>Hortensias y peonías</li>
+        <li><i>Al agua</i>Playa, nado y viajes</li>
+        <li><i>Un poco de música</i>Saxofón y algo más</li>
+      </ul>
+    </section>
+
+    <!-- ========== ÍNDICE ========== -->
+    <section class="s " id="indice" data-folio="En este número">
+      <h2>En este<br>número</h2>
+      <ol class="toc">
+        <li><a href="#ella">Ella<small>Retratos</small></a></li>
+        <li><a href="#ciencia">Naturaleza y ciencia<small>Flores y vida</small></a></li>
+        <li><a href="#mar">Al agua<small>Playa y natación</small></a></li>
+        <li><a href="#viajes">Rumbo lejos<small>Viajar</small></a></li>
+        <li><a href="#musica">Un poco de música<small>Saxofón</small></a></li>
+        <li><a href="#universo">Gustos<small>Pequeños detalles</small></a></li>
+        <li><a href="#capitulo">Un nuevo capítulo<small>25</small></a></li>
+      </ol>
+    </section>
+
+    <!-- ========== ELLA ========== -->
+    <section class="s " id="ella" data-folio="Ella">
+      <h2>Ella</h2>
+      <figure class="photo bleed" style="--r:1200/1600">
+        <span>Retrato a página completa</span>
+        <img src="assets/images/ella-1.jpg" width="1200" height="1600" alt="Retrato a página completa" loading="lazy" onerror="this.remove()">
+      </figure>
+      <div class="duo">
+        <figure class="photo " style="--r:800/1000">
+          <span>Retrato 2</span>
+          <img src="assets/images/ella-2.jpg" width="800" height="1000" alt="Retrato 2" loading="lazy" onerror="this.remove()">
+        </figure>
+        <figure class="photo " style="--r:800/1200">
+          <span>Retrato 3</span>
+          <img src="assets/images/ella-3.jpg" width="800" height="1200" alt="Retrato 3" loading="lazy" onerror="this.remove()">
+        </figure>
+      </div>
+      <p class="quote">Veinticinco, en primer plano.</p>
+    </section>
+
+    <!-- ========== NATURALEZA Y CIENCIA ========== -->
+    <section class="s " id="ciencia" data-folio="Naturaleza y ciencia">
+      <h2>Naturaleza<br>y ciencia</h2>
+
+      <!-- Hortensia -->
+      <h3>La flor que mide el suelo</h3>
+      <p>En muchas hortensias (<em>Hydrangea macrophylla</em>), la acidez de la tierra cambia el color. Con suelo ácido la planta aprovecha el aluminio y florece azul; con suelo alcalino tiende al rosa. Mueve el control.</p>
+      <div id="flor" role="img" aria-label="Ilustración de una hortensia que cambia de color"></div>
+      <label class="ph">
+        pH del suelo <output id="phv">6.0</output>
+        <input type="range" id="ph" min="4.5" max="7.5" step="0.1" value="6">
+      </label>
+      <figure class="photo " style="--r:1000/1000">
+        <span>Hortensias, de cerca</span>
+        <img src="assets/images/hortensias.jpg" width="1000" height="1000" alt="Hortensias, de cerca" loading="lazy" onerror="this.remove()">
+      </figure>
+
+      <!-- Peonía -->
+      <h3>Peonía</h3>
+      <p><em>Paeonia</em>. Su nombre recuerda a Peón, médico de los dioses griegos. Una planta bien establecida puede florecer durante décadas.</p>
+      <p>Desliza para verla florecer.</p>
+      <div id="peonia" role="img" aria-label="Ilustración de una peonía que se abre"></div>
+      <label class="ph">
+        De botón a flor <output id="pev">Botón</output>
+        <input type="range" id="pe" min="0" max="100" value="0">
+      </label>
+      <figure class="photo side" style="--r:1000/1250">
+        <span>Peonías</span>
+        <img src="assets/images/peonias.png" width="1000" height="1250" alt="Peonías" loading="lazy" onerror="this.remove()">
+      </figure>
+
+      <!-- Mamíferos -->
+      <h3>Mamíferos</h3>
+      <p>Toca uno para leer su ficha.</p>
+      <div class="pick" id="mam">
+        <button aria-pressed="true" data-s="Oryctolagus cuniculus" data-t="Sus incisivos crecen toda la vida. No es un roedor, sino un lagomorfo. Y sí, es un guiño a Bad Bunny.">Conejo</button>
+        <button aria-pressed="false" data-s="Tursiops truncatus" data-t="Al dormir descansa una mitad del cerebro mientras la otra sigue atenta.">Delfín</button>
+        <button aria-pressed="false" data-s="Megaptera novaeangliae" data-t="Los machos entonan cantos largos y complejos que van cambiando con el tiempo.">Ballena jorobada</button>
+        <button aria-pressed="false" data-s="Enhydra lutris" data-t="Flota boca arriba y a veces se toma de las patas con otra para no separarse.">Nutria marina</button>
+        <button aria-pressed="false" data-s="Chiroptera" data-t="Los murciélagos son los únicos mamíferos capaces de volar de forma activa.">Murciélago</button>
+      </div>
+      <div class="ficha" aria-live="polite">
+        <em id="ms">Oryctolagus cuniculus</em>
+        <p id="mt">Sus incisivos crecen toda la vida. No es un roedor, sino un lagomorfo. Y sí, es un guiño a Bad Bunny.</p>
+      </div>
+
+      <dl>
+        <dt>Durazno<em>Prunus persica</em></dt>
+        <dd>Originario de China y pariente de las rosas.</dd>
+      </dl>
+    </section>
+
+    <!-- ========== AL AGUA ========== -->
+    <section class="s sea" id="mar" data-folio="Al agua">
+      <h2>Al agua</h2>
+      <p class="quote">Primero el pie, luego todo lo demás.</p>
+      <figure class="photo bleed" style="--r:1600/1100">
+        <span>La playa, horizontal</span>
+        <img src="assets/images/playa.jpg" width="1600" height="1100" alt="La playa, horizontal" loading="lazy" onerror="this.remove()">
+      </figure>
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0M0 28q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+      </svg>
+      <p>Nadar es la forma más completa de estar en un paisaje: el cuerpo flota, el ruido baja y el horizonte queda a la altura de los ojos.</p>
+      <figure class="photo side" style="--r:900/1200">
+        <span>Nadando o bajo el agua</span>
+        <img src="assets/images/nadar.jpg" width="900" height="1200" alt="Nadando o bajo el agua" loading="lazy" onerror="this.remove()">
+      </figure>
+    </section>
+
+    <!-- ========== VIAJES ========== -->
+    <section class="s " id="viajes" data-folio="Rumbo lejos">
+      <h2>Rumbo<br>lejos</h2>
+      <p>Viajar es cambiar de luz, de idioma en los letreros y de fruta en el mercado.</p>
+      <figure class="photo bleed" style="--r:1600/1100">
+        <span>Paisaje de viaje</span>
+        <img src="assets/images/viaje-1.jpg" width="1600" height="1100" alt="Paisaje de viaje" loading="lazy" onerror="this.remove()">
+      </figure>
+      <div class="duo">
+        <figure class="photo " style="--r:800/1100">
+          <span>Una calle o ciudad</span>
+          <img src="assets/images/viaje-2.jpg" width="800" height="1100" alt="" loading="lazy" onerror="this.remove()">
+        </figure>
+        <figure class="photo " style="--r:800/900">
+          <span>Montaña o bosque</span>
+          <img src="assets/images/viaje-3.jpg" width="800" height="900" alt="" loading="lazy" onerror="this.remove()">
+        </figure>
+      </div>
+      <p class="quote">Debí tirar más fotos.<small>Un guiño para quien sabe qué disco suena.</small></p>
+      
+    </section>
+
+    <!-- ========== MÚSICA ========== -->
+    <section class="music" id="musica" data-folio="Un poco de música">
+      <header>
+        <h2>Un poco<br>de música</h2>
+        <p>Una curva de metal, una columna de aire y todo lo que puede sonar entre las dos.</p>
+      </header>
+      <figure class="photo tall">
+        <span>Saxofón completo<br></span>
+        <img src="assets/images/saxofon.jpg" width="1000" height="1500" alt="Saxofón" loading="lazy" onerror="this.remove()">
+      </figure>
+      <div class="staff" aria-hidden="true"></div>
+      <p class="quote">El aire entra en silencio y sale convertido en voz.</p>
+      <figure class="photo detail">
+        <span>Detalle de llaves<br></span>
+        <img src="assets/images/saxofon-detalle.jpg" width="900" height="900" alt="Detalle de las llaves de un saxofón" loading="lazy" onerror="this.remove()">
+      </figure>
+      <p class="body">El saxofón se fabrica casi siempre en latón, pero pertenece a la familia de las maderas: su sonido nace de la vibración de una caña. Adolphe Sax lo patentó en 1846.</p>
+
+      <h3>Toca unas notas</h3>
+      <p>Un sonido sintetizado, inspirado en el saxofón. Sube el volumen.</p>
+      <div class="pick keys" id="notas">
+        <button data-f="261.6">Do</button>
+        <button data-f="293.7">Re</button>
+        <button data-f="329.6">Mi</button>
+        <button data-f="349.2">Fa</button>
+        <button data-f="392">Sol</button>
+        <button data-f="440">La</button>
+        <button data-f="493.9">Si</button>
+      </div>
+    </section>
+
+    <!-- ========== GUSTOS ========== -->
+    <section class="s " id="universo" data-folio="Gustos">
+      <h2>Gustos</h2>
+      <figure class="photo " style="--r:1000/1250">
+        <span></span>
+        <img src="assets/images/flor.jpg" width="1000" height="1250" alt="Libros, flores lilas y durazno" loading="lazy" onerror="this.remove()">
+      </figure>
+      <dl>
+        <dt>Lila</dt>
+        <dd>El color que marca las páginas.</dd>
+        <dt>Durazno</dt>
+        <dd>La fruta de la casa.</dd>
+        <dt>Harry Potter</dt>
+        <dd>Para quien sabe que un libro también puede ser un andén, el nueve y tres cuartos.</dd>
+        <dt>Bad Bunny</dt>
+        <dd>Para subir el volumen camino a la playa.</dd>
+      </dl>
+    </section>
+
+    <!-- ========== UN NUEVO CAPÍTULO ========== -->
+    <section class="s " id="capitulo" data-folio="Un nuevo capítulo">
+      <h2>Un nuevo<br>capítulo</h2>
+      <figure class="photo bleed" style="--r:1200/1500">
+       
+        <img src="assets/images/playa.jpg" width="1200" height="1500" alt="Atardecer en el mar" loading="lazy" onerror="this.remove()">
+      </figure>
+      <p class="quote">Feliz 25, Sherlyn.</p>
+      <p>Que esta nueva etapa traiga mareas tranquilas, caminos por descubrir, buena música y muchas cosas en flor.</p>
+      <p class="dic" lang="en">
+        <b>chapter</b> /ˈtʃæp.tər/ <em>noun</em>
+        <span lang="es">Capítulo; una etapa que comienza.</span>
+        “A new chapter begins.”
+      </p>
+      <b class="fin">25</b>
+    </section>
+
+  </main>
+
+  <nav aria-label="Secciones">
+    <a href="#portada">Portada</a>
+    <a href="#indice">Índice</a>
+    <output id="folio">Portada</output>
+  </nav>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animaciones.js" defer></script>
+</body>
+</html>
